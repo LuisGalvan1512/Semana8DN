@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Panel de Pruebas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">💻</span>
+                <h1>TechStore</h1>
+            </div>
+            
+            <nav class="scenarios-nav">
+                <h3>Escenarios de Prueba</h3>
+                <button class="nav-btn active" data-scenario="1">1. Login con MFA</button>
+                <button class="nav-btn" data-scenario="2">2. RBAC - Rol denegado</button>
+                <button class="nav-btn" data-scenario="3">3. ABAC - Gerente modifica</button>
+                <button class="nav-btn" data-scenario="4">4. ABAC - Empleado elimina</button>
+            </nav>
+
+            <div class="auth-status">
+                <h4>Estado de Sesión</h4>
+                <div id="session-info">
+                    <p class="not-logged">No has iniciado sesión</p>
+                </div>
+                <button id="logout-btn" class="hidden">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Panel de Pruebas en Vivo</h2>
+            </header>
+
+            <div class="scenario-content">
+                <!-- Escenario 1 -->
+                <section id="scenario-1" class="scenario-panel active">
+                    <div class="panel-header">
+                        <h3>🔑 Escenario 1: Login con MFA</h3>
+                        <p>Inicia sesión como Gerente. El sistema solicitará código MFA.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label>Email de Usuario</label>
+                                <input type="email" id="login-email" value="gerente_lima@techstore.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contraseña</label>
+                                <input type="password" id="login-password" value="Password123!" required>
+                            </div>
+                            <button type="submit" class="btn primary">Iniciar Sesión</button>
+                        </form>
+
+                        <div id="mfa-section" class="hidden mfa-box">
+                            <h4>🛡️ Verificación Multi-Factor Requerida</h4>
+                            <p>Hemos detectado que necesitas MFA. Ingresa el código TOTP generado en tu app:</p>
+                            <div class="form-group mfa-input-group">
+                                <input type="text" id="mfa-code" placeholder="Ej: 123456" maxlength="6">
+                                <button id="get-dev-code" class="btn outline" title="Solo para pruebas">Autocompletar Código</button>
+                            </div>
+                            <button id="verify-mfa-btn" class="btn success">Verificar y Entrar</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Escenario 2 -->
+                <section id="scenario-2" class="scenario-panel hidden">
+                    <div class="panel-header">
+                        <h3>🚫 Escenario 2: RBAC - Intento no autorizado</h3>
+                        <p>Usuario: <b>empleado@techstore.com</b> intenta crear un Rol.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <button id="run-s2-login" class="btn outline mb-4">1. Iniciar sesión como Empleado (Automático)</button>
+                        
+                        <form id="rbac-form">
+                            <div class="form-group">
+                                <label>Nombre del Nuevo Rol a crear</label>
+                                <input type="text" id="new-role-name" value="SuperAdmin">
+                            </div>
+                            <button type="submit" class="btn danger" id="btn-create-role" disabled>2. Intentar Crear Rol</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Escenario 3 -->
+                <section id="scenario-3" class="scenario-panel hidden">
+                    <div class="panel-header">
+                        <h3>✅ Escenario 3: ABAC - Gerente modifica producto</h3>
+                        <p>Usuario: <b>gerente_lima@techstore.com</b> actualiza Laptop HP de su tienda.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <button id="run-s3-login" class="btn outline mb-4">1. Iniciar sesión como Gerente (Automático)</button>
+                        
+                        <div class="flex-actions">
+                            <button id="s3-action-precio" class="btn primary" disabled>2. Modificar Precio (Permitido)</button>
+                            <button id="s3-action-categoria" class="btn danger" disabled>3. Modificar Categoría (Denegado)</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Escenario 4 -->
+                <section id="scenario-4" class="scenario-panel hidden">
+                    <div class="panel-header">
+                        <h3>🗑️ Escenario 4: ABAC - Empleado intenta eliminar</h3>
+                        <p>Usuario: <b>empleado@techstore.com</b> intenta eliminar Mouse Logitech.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <button id="run-s4-login" class="btn outline mb-4">1. Iniciar sesión como Empleado (Automático)</button>
+                        
+                        <button id="s4-action-delete" class="btn danger" disabled>2. Intentar Eliminar Producto (Denegado)</button>
+                    </div>
+                </section>
+
+                <!-- Consola de Resultados -->
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <span>Resultados / Terminal</span>
+                        <button id="clear-term" class="small-btn">Limpiar</button>
+                    </div>
+                    <div id="terminal" class="terminal-body">
+                        <div><span class="text-gray">Sistema listo... Haz clic en las pruebas arriba.</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

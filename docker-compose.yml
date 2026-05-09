@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: techstore_app
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_DIALECT=postgres
+      - DB_HOST=db
+      - DB_USER=techstore_user
+      - DB_PASS=techstore_pass
+      - DB_NAME=techstore_db
+      - JWT_SECRET=supersecretjwtkey_for_techstore
+      - JWT_EXPIRES_IN=1h
+    depends_on:
+      - db
+    command: node server.js
+
+  db:
+    image: postgres:15-alpine
+    container_name: techstore_db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=techstore_user
+      - POSTGRES_PASSWORD=techstore_pass
+      - POSTGRES_DB=techstore_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
